@@ -1,0 +1,18 @@
+class Solution:
+    def resultingString(self, s: str) -> str:
+        stack=[]
+        n=len(s)
+        for i in range(n):
+            if len(stack)==0:
+                stack.append(s[i])
+            else:
+                if abs(ord(stack[-1])-ord(s[i]))==1:
+                    stack.pop()
+                elif s[i]=='a'and stack[-1]=='z' or s[i]=='z' and stack[-1]=='a':
+                    stack.pop()
+                else:
+                    stack.append(s[i])
+        res=""
+        for i in range(len(stack)):
+            res+=stack[i]
+        return res
