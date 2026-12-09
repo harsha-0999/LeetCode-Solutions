@@ -1,0 +1,4 @@
+SELECT name,population,area
+FROM World
+GROUP BY name,population,area
+HAVING area>=3000000 or  population>=25000000;
