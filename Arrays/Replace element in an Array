@@ -1,0 +1,12 @@
+class Solution:
+    def arrayChange(self, nums: list[int], o: list[list[int]]) -> list[int]:
+        hs={}
+        n=len(nums)
+        for i in range(n):
+            hs[nums[i]]=i
+        for old,new in o:
+            idx=hs[old]
+            nums[idx]=new
+            hs[new]=idx
+            del  hs[old]
+        return nums
