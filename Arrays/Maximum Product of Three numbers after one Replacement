@@ -1,0 +1,12 @@
+class Solution:
+    def maxProduct(self, nums: List[int]) -> int:
+        n=len(nums)
+        for i in range(n):
+            if nums[i]<0:
+                nums[i]*=-1
+            else:
+                continue
+        nums.sort()
+        a=nums[-1]
+        b=nums[-2]
+        return a*b*100000
