@@ -1,0 +1,15 @@
+class Solution:
+    def sortList(self, head: ListNode | None) -> ListNode | None:
+        l=[]
+        t=head
+        while t:
+            l.append(t.val)
+            t=t.next
+        dummy=ListNode(0)
+        carry=dummy
+        l.sort()
+        for i in range(len(l)):
+            node=ListNode(l[i])
+            carry.next=node
+            carry=carry.next
+        return dummy.next
