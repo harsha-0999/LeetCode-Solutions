@@ -1,0 +1,22 @@
+class Solution:
+    def mergeTwoLists(self, l1: ListNode | None, l2: ListNode | None) -> ListNode | None:
+        res=[]
+        t=l1
+        c=0
+        while t:
+            res.append(t.val)
+            t=t.next
+            c+=1
+        t=l2
+        while t:
+            res.append(t.val)
+            c+=1
+            t=t.next
+        res.sort()
+        dummy=ListNode(0)
+        carry=dummy
+        for i in range(c):
+            node=ListNode(res[i])
+            carry.next=node
+            carry=carry.next
+        return dummy.next
