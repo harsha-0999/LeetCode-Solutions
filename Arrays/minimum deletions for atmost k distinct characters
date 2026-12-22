@@ -1,0 +1,12 @@
+class Solution:
+    def minDeletion(self, s: str, k: int) -> int:
+        hs={}
+        for i in range(len(s)):
+            hs[s[i]]=hs.get(s[i],0)+1
+        l=[]
+        for key in hs:
+            l.append(hs[key])
+        l.sort()
+        if len(hs)-k<=0:
+            return 0
+        return sum(l[:len(hs)-k])
