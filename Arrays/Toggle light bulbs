@@ -1,0 +1,11 @@
+class Solution:
+    def toggleLightBulbs(self, bulbs: list[int]) -> list[int]:
+        hs={}
+        for ele in bulbs:
+            hs[ele]=hs.get(ele,0)+1
+        res=[]
+        for key in hs:
+            if hs[key]%2==1:
+                res.append(key)
+        res.sort()
+        return res
